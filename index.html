@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Safety Gate - PLN Indonesia Power</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e2e8f0;
+    }
+    .mobile-container {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #f8fafc;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    }
+    .btn-orange:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    }
+    .btn-orange:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-container relative overflow-x-hidden">
+    
+    <!-- HEADER BAR -->
+    <header class="bg-white px-4 py-3 border-b border-slate-200 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-yellow-400 text-blue-900 font-extrabold px-2 py-1 rounded text-xs tracking-tight flex items-center gap-1 shadow-sm">
+          <span>⚡</span>
+          <span>PLN</span>
+        </div>
+        <div class="leading-tight">
+          <div class="text-[11px] font-bold text-sky-700">Indonesia Power</div>
+          <div class="text-sm font-extrabold text-slate-800 tracking-tight">Digital Safety Gate</div>
+        </div>
+      </div>
+      <span id="header-zona-badge" class="text-[10px] font-bold bg-red-50 text-red-700 px-2.5 py-1 rounded-full border border-red-200">
+        BOILER-01
+      </span>
+    </header>
+
+    <!-- ==========================================
+         LAYAR 1: HALAMAN DEPAN (LANDING)
+    =========================================== -->
+    <main id="screen-home" class="flex-1 flex flex-col justify-between p-4">
+      <div id="hero-card" class="relative rounded-2xl overflow-hidden shadow-lg flex-1 min-h-[430px] flex flex-col justify-end p-5 text-white transition-all"
+           style="background-image: linear-gradient(to top, rgba(7, 29, 54, 0.96) 28%, rgba(7, 29, 54, 0.35) 75%, rgba(7, 29, 54, 0.5) 100%), url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+        
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-sky-300 uppercase tracking-wider mb-1">
+            <span>📍</span> ZONA AKSES AREA KERJA
+          </div>
+          <!-- Judul Zona Dinamis -->
+          <h1 id="home-zona-title" class="text-3xl font-extrabold tracking-tight mb-2">BOILER-01</h1>
+          
+          <div id="home-zona-status" class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-md shadow mb-3">
+            <span>⚠️</span> Zona Merah (Wajib APD Lengkap)
+          </div>
+
+          <p id="home-zona-desc" class="text-sm text-slate-200 leading-relaxed mb-6">
+            Sebelum memasuki area operasional, setiap pekerja dan tamu wajib mengikuti <strong>Safety Briefing</strong> dan melakukan <strong>Digital Check-In</strong>.
+          </p>
+
+          <button onclick="mulaiBriefing()" class="btn-orange w-full py-3.5 px-5 rounded-xl font-bold text-white text-base shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <span>Mulai Safety Briefing</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Ikon Ringkasan K3 -->
+      <div class="grid grid-cols-4 gap-2 mt-4 bg-white p-3 rounded-xl border border-slate-200 text-center shadow-sm">
+        <div class="flex flex-col items-center">
+          <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-800 flex items-center justify-center text-sm mb-1">⚠️</div>
+          <span class="text-[10px] font-semibold text-slate-700 leading-tight">Kenali Bahaya</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-800 flex items-center justify-center text-sm mb-1">👷</div>
+          <span class="text-[10px] font-semibold text-slate-700 leading-tight">Gunakan APD</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-800 flex items-center justify-center text-sm mb-1">📋</div>
+          <span class="text-[10px] font-semibold text-slate-700 leading-tight">Ikuti Prosedur</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-800 flex items-center justify-center text-sm mb-1">🛡️</div>
+          <span class="text-[10px] font-semibold text-slate-700 leading-tight">Masuk Aman</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==========================================
+         LAYAR 2: VIDEO SAFETY INDUCTION (YOUTUBE SHORTS)
+    =========================================== -->
+    <section id="screen-video" class="hidden flex-1 flex flex-col justify-between p-4">
+      <div>
+        <button onclick="goToScreen('screen-home')" class="text-xs font-semibold text-blue-700 flex items-center gap-1 mb-3">
+          ← Kembali
+        </button>
+
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs">▶</span>
+          <h2 class="text-lg font-extrabold text-slate-800">Video Safety Induction</h2>
+        </div>
+        <p class="text-xs text-slate-500 mb-3">
+          Tonton video keselamatan untuk area <strong id="video-zona-label" class="text-slate-800">BOILER-01</strong> sebelum melanjutkan.
+        </p>
+
+        <!-- Container Video Vertikal (9:16 untuk YouTube Shorts) -->
+        <div class="mx-auto w-full max-w-[260px] bg-black rounded-2xl overflow-hidden shadow-lg aspect-[9/16] mb-4 border border-slate-300">
+          <iframe id="safety-video-frame" class="w-full h-full" src="" title="Safety Briefing Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Ringkasan Info Bahaya & APD Dinamis Sesuai Zona -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5">
+            <span>ℹ️</span> Ringkasan Area <span id="info-zona-label">BOILER-01</span>:
+          </div>
+          <ul class="list-disc pl-4 space-y-1 text-blue-800">
+            <li><strong>Potensi Bahaya:</strong> <span id="info-bahaya-text">Suhu tinggi, uap panas bertekanan, dan kebisingan tinggi.</span></li>
+            <li><strong>APD Wajib:</strong> <span id="info-apd-text">Safety Helmet, Safety Shoes, Safety Glasses, dan Ear Plug.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4">
+        <button onclick="lanjutKeForm()" class="btn-orange w-full py-3.5 px-5 rounded-xl font-bold text-white text-base shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <span>Lanjut</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LAYAR 3: FORM DIGITAL CHECK-IN
+    =========================================== -->
+    <section id="screen-checkin" class="hidden flex-1 flex flex-col justify-between p-4">
+      <div>
+        <button onclick="mulaiBriefing()" class="text-xs font-semibold text-blue-700 flex items-center gap-1 mb-3">
+          ← Kembali ke Video
+        </button>
+
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-md bg-orange-100 text-orange-600 flex items-center justify-center text-sm">📝</span>
+          <h2 class="text-lg font-extrabold text-slate-800">Digital Check-In</h2>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">
+          Lengkapi data diri untuk masuk ke area <strong id="form-zona-label" class="text-slate-800">BOILER-01</strong>.
+        </p>
+
+        <form id="form-checkin" onsubmit="prosesCheckIn(event)" class="space-y-3.5">
+          <!-- Nama Lengkap -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+            <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso"
+                   class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+
+          <!-- Asal Instansi -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Asal Instansi / Perusahaan <span class="text-red-500">*</span></label>
+            <input type="text" id="input-instansi" required placeholder="Contoh: PT Mitra Karya / Divisi Operasi"
+                   class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+
+          <!-- Tujuan Masuk -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan Masuk <span class="text-red-500">*</span></label>
+            <select id="input-tujuan" required
+                    class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="" disabled selected>-- Pilih Tujuan Masuk --</option>
+              <option value="Inspeksi Rutin">Inspeksi Rutin</option>
+              <option value="Pekerjaan Pemeliharaan (Maintenance)">Pekerjaan Pemeliharaan (Maintenance)</option>
+              <option value="Kunjungan Kerja / Audit">Kunjungan Kerja / Audit</option>
+              <option value="Pengiriman Barang / Logistik">Pengiriman Barang / Logistik</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <!-- Checklist Pemahaman Bahaya & APD -->
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm mt-2">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="check-apd" onchange="toggleCheckInBtn()"
+                     class="mt-0.5 w-5 h-5 accent-orange-600 rounded border-slate-300 cursor-pointer">
+              <span class="text-xs text-slate-700 leading-relaxed font-medium">
+                Saya menyatakan telah <strong>memahami potensi bahaya</strong> di area <span id="check-zona-label" class="font-bold">BOILER-01</span> dan <strong>memenuhi seluruh persyaratan APD</strong> yang diwajibkan.
+              </span>
+            </label>
+          </div>
+
+          <div class="pt-3">
+            <button type="submit" id="btn-submit-checkin" disabled
+                    class="btn-orange w-full py-3.5 px-5 rounded-xl font-bold text-white text-base shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <span>Check In</span>
+              <span>✓</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LAYAR 4: STATUS CHECK-IN, LAPOR KEJADIAN & CHECK OUT
+    =========================================== -->
+    <section id="screen-status" class="hidden flex-1 flex flex-col justify-between p-4 space-y-4">
+      <div class="space-y-4">
+        
+        <!-- Banner Selamat Berhasil Check-In -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center text-lg font-bold shrink-0">
+            ✓
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-emerald-900">Selamat, Berhasil Check-In!</h2>
+            <p class="text-xs text-emerald-700 mt-0.5 leading-relaxed">
+              Akses Anda telah tercatat. Tetap utamakan keselamatan kerja selama berada di area.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kartu Detail Pengunjung -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5 text-xs">
+          <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+            <span class="text-slate-500">Zona Akses</span>
+            <span id="disp-zona" class="bg-red-100 text-red-800 font-extrabold px-2.5 py-0.5 rounded-full">BOILER-01</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Nama</span>
+            <span id="disp-nama" class="font-bold text-slate-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Asal Instansi</span>
+            <span id="disp-instansi" class="font-bold text-slate-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Tujuan Masuk</span>
+            <span id="disp-tujuan" class="font-bold text-slate-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Waktu Check-In</span>
+            <span id="disp-waktu" class="font-bold text-blue-700">-</span>
+          </div>
+        </div>
+
+        <!-- Form Pelaporan Kejadian (Kirim ke Spreadsheet) -->
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-base">📢</span>
+            <h3 class="text-sm font-extrabold text-slate-800">Pelaporan Kejadian</h3>
+          </div>
+          <p class="text-[11px] text-slate-500 mb-3">
+            Temukan potensi bahaya, <em>near miss</em>, atau kondisi tidak aman? Laporkan langsung ke tim K3:
+          </p>
+
+          <textarea id="input-laporan" rows="3" placeholder="Tuliskan detail lokasi dan kronologi kejadian di sini..."
+                    class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 mb-2.5"></textarea>
+
+          <button type="button" id="btn-laporkan" onclick="kirimLaporan()"
+                  class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-1.5 active:scale-[0.98]">
+            <span>🚨</span>
+            <span>Laporkan</span>
+          </button>
+
+          <div id="notif-laporan" class="hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium text-center"></div>
+        </div>
+
+      </div>
+
+      <!-- Tombol Check Out -->
+      <div class="pt-2">
+        <button type="button" id="btn-checkout" onclick="prosesCheckOut()"
+                class="w-full py-3.5 px-5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <span>🚪</span>
+          <span>Check Out</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==========================================
+       SCRIPT LOGIKA ZONA DINAMIS & SPREADSHEET
+  =========================================== -->
+  <script>
+    // 1. LINK YOUTUBE SHORTS SUDAH DIPASANG (Format Embed + Autoplay)
+    const VIDEO_URL = "https://www.youtube.com/embed/5QJHvjKflQc?autoplay=1&rel=0";
+
+    // 2. MASUKKAN URL GOOGLE APPS SCRIPT ANDA DI SINI
+    const SPREADSHEET_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_APPS_SCRIPT_ANDA/exec";
+
+    // 3. DATABASE KONFIGURASI ZONA (BOILER & TURBIN)
+    const DATA_ZONA = {
+      "BOILER-01": {
+        nama: "BOILER-01",
+        status: "Zona Merah (Wajib APD Lengkap)",
+        bahaya: "Suhu tinggi, uap panas bertekanan, dan kebisingan tinggi (>85 dB).",
+        apd: "Safety Helmet, Safety Shoes, Safety Glasses, Ear Plug, Sarung Tangan.",
+        bgImage: "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80"
+      },
+      "TURBIN-01": {
+        nama: "TURBIN-01",
+        status: "Zona Merah (Area Putaran Tinggi & Bising)",
+        bahaya: "Kebisingan ekstrem (>90 dB), permukaan panas, dan mesin berputar.",
+        apd: "Safety Helmet, Safety Shoes, Safety Glasses, Ear Muff / Ear Plug.",
+        bgImage: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+      },
+      "TURBIN-02": {
+        nama: "TURBIN-02",
+        status: "Zona Merah (Area Putaran Tinggi & Bising)",
+        bahaya: "Kebisingan ekstrem (>90 dB), permukaan panas, dan mesin berputar.",
+        apd: "Safety Helmet, Safety Shoes, Safety Glasses, Ear Muff / Ear Plug.",
+        bgImage: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+      },
+      "TURBIN-03": {
+        nama: "TURBIN-03",
+        status: "Zona Merah (Area Putaran Tinggi & Bising)",
+        bahaya: "Kebisingan ekstrem (>90 dB), permukaan panas, dan mesin berputar.",
+        apd: "Safety Helmet, Safety Shoes, Safety Glasses, Ear Muff / Ear Plug.",
+        bgImage: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+      }
+    };
+
+    // Baca parameter ?zona=... dari URL QR Code (Default ke BOILER-01 jika kosong)
+    const urlParams = new URLSearchParams(window.location.search);
+    const kodeZonaParam = (urlParams.get('zona') || "BOILER-01").toUpperCase();
+    
+    // Ambil data zona (jika nanti ada QR zona baru yang belum didaftarkan di DATA_ZONA, tetap otomatis menyesuaikan namanya)
+    const zonaAktif = DATA_ZONA[kodeZonaParam] || {
+      nama: kodeZonaParam,
+      status: "Zona Merah (Wajib APD Lengkap)",
+      bahaya: "Potensi bahaya operasional pembangkit, kebisingan, dan peralatan bertekanan.",
+      apd: "Safety Helmet, Safety Shoes, Safety Glasses, dan Ear Plug.",
+      bgImage: "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80"
+    };
+
+    // Terapkan nama zona ke seluruh layar saat halaman dibuka
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById('header-zona-badge').textContent = zonaAktif.nama;
+      document.getElementById('home-zona-title').textContent = zonaAktif.nama;
+      document.getElementById('home-zona-status').innerHTML = `<span>⚠️</span> ${zonaAktif.status}`;
+      document.getElementById('hero-card').style.backgroundImage = 
+        `linear-gradient(to top, rgba(7, 29, 54, 0.96) 28%, rgba(7, 29, 54, 0.35) 75%, rgba(7, 29, 54, 0.5) 100%), url('${zonaAktif.bgImage}')`;
+      
+      document.getElementById('video-zona-label').textContent = zonaAktif.nama;
+      document.getElementById('info-zona-label').textContent = zonaAktif.nama;
+      document.getElementById('info-bahaya-text').textContent = zonaAktif.bahaya;
+      document.getElementById('info-apd-text').textContent = zonaAktif.apd;
+      document.getElementById('form-zona-label').textContent = zonaAktif.nama;
+      document.getElementById('check-zona-label').textContent = zonaAktif.nama;
+      document.getElementById('disp-zona').textContent = zonaAktif.nama;
+    });
+
+    // State Data Pengunjung
+    let userData = {
+      zona: zonaAktif.nama,
+      nama: "",
+      instansi: "",
+      tujuan: "",
+      waktuCheckIn: ""
+    };
+
+    function goToScreen(screenId) {
+      const screens = ['screen-home', 'screen-video', 'screen-checkin', 'screen-status'];
+      screens.forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(screenId).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function mulaiBriefing() {
+      document.getElementById('safety-video-frame').src = VIDEO_URL;
+      goToScreen('screen-video');
+    }
+
+    function lanjutKeForm() {
+      document.getElementById('safety-video-frame').src = ""; 
+      goToScreen('screen-checkin');
+    }
+
+    function toggleCheckInBtn() {
+      const isChecked = document.getElementById('check-apd').checked;
+      document.getElementById('btn-submit-checkin').disabled = !isChecked;
+    }
+
+    function getWaktuSekarang() {
+      const now = new Date();
+      return now.toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      }) + ', ' + now.toLocaleTimeString('id-ID', {
+        hour: '2-digit', minute: '2-digit'
+      }) + ' WITA';
+    }
+
+    async function kirimKeSpreadsheet(payload) {
+      if (!SPREADSHEET_WEB_APP_URL || SPREADSHEET_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
+        console.warn("URL Google Apps Script belum diisi. Data:", payload);
+        return true;
+      }
+
+      try {
+        await fetch(SPREADSHEET_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (error) {
+        console.error("Gagal mengirim ke spreadsheet:", error);
+        return false;
+      }
+    }
+
+    async function prosesCheckIn(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-checkin');
+      btn.disabled = true;
+      btn.innerHTML = `<span>Memproses Check-In...</span>`;
+
+      userData.nama = document.getElementById('input-nama').value.trim();
+      userData.instansi = document.getElementById('input-instansi').value.trim();
+      userData.tujuan = document.getElementById('input-tujuan').value;
+      userData.waktuCheckIn = getWaktuSekarang();
+
+      await kirimKeSpreadsheet({
+        aksi: "CHECK_IN",
+        zona: userData.zona,
+        waktu: userData.waktuCheckIn,
+        nama: userData.nama,
+        instansi: userData.instansi,
+        tujuan: userData.tujuan,
+        laporan: "-"
+      });
+
+      document.getElementById('disp-nama').textContent = userData.nama;
+      document.getElementById('disp-instansi').textContent = userData.instansi;
+      document.getElementById('disp-tujuan').textContent = userData.tujuan;
+      document.getElementById('disp-waktu').textContent = userData.waktuCheckIn;
+
+      btn.innerHTML = `<span>Check In</span><span>✓</span>`;
+      goToScreen('screen-status');
+    }
+
+    async function kirimLaporan() {
+      const inputLaporan = document.getElementById('input-laporan');
+      const teksLaporan = inputLaporan.value.trim();
+      const notif = document.getElementById('notif-laporan');
+      const btn = document.getElementById('btn-laporkan');
+
+      if (!teksLaporan) {
+        notif.className = "mt-2.5 p-2.5 rounded-lg text-xs font-medium text-center bg-red-100 text-red-700 block";
+        notif.textContent = "Harap isi deskripsi kejadian terlebih dahulu.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Mengirim Laporan...</span>`;
+
+      const sukses = await kirimKeSpreadsheet({
+        aksi: "LAPOR_KEJADIAN",
+        zona: userData.zona,
+        waktu: getWaktuSekarang(),
+        nama: userData.nama,
+        instansi: userData.instansi,
+        tujuan: userData.tujuan,
+        laporan: teksLaporan
+      });
+
+      if (sukses) {
+        notif.className = "mt-2.5 p-2.5 rounded-lg text-xs font-medium text-center bg-emerald-100 text-emerald-800 block";
+        notif.textContent = "✅ Laporan kejadian berhasil dikirim ke Spreadsheet K3!";
+        inputLaporan.value = "";
+      } else {
+        notif.className = "mt-2.5 p-2.5 rounded-lg text-xs font-medium text-center bg-red-100 text-red-700 block";
+        notif.textContent = "❌ Gagal mengirim laporan. Periksa koneksi internet Anda.";
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = `<span>🚨</span><span>Laporkan</span>`;
+    }
+
+    async function prosesCheckOut() {
+      const konfirmasi = confirm(`Apakah Anda yakin ingin Check Out dari area ${userData.zona}?`);
+      if (!konfirmasi) return;
+
+      const btn = document.getElementById('btn-checkout');
+      btn.disabled = true;
+      btn.innerHTML = `<span>Memproses Check Out...</span>`;
+
+      await kirimKeSpreadsheet({
+        aksi: "CHECK_OUT",
+        zona: userData.zona,
+        waktu: getWaktuSekarang(),
+        nama: userData.nama,
+        instansi: userData.instansi,
+        tujuan: userData.tujuan,
+        laporan: "-"
+      });
+
+      alert(`Terima kasih ${userData.nama}, Anda telah berhasil Check Out dari ${userData.zona} pada ${getWaktuSekarang()}.`);
+
+      document.getElementById('form-checkin').reset();
+      document.getElementById('notif-laporan').classList.add('hidden');
+      document.getElementById('btn-submit-checkin').disabled = true;
+      btn.disabled = false;
+      btn.innerHTML = `<span>🚪</span><span>Check Out</span>`;
+      
+      goToScreen('screen-home');
+    }
+  </script>
+
+</body>
+</html>
